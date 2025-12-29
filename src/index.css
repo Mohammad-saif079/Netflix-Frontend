@@ -1,0 +1,9 @@
+@font-face {
+  font-family: "netflix";
+  src: url("/public/NetflixSans-Regular.woff2");
+}
+@import "tailwindcss";
+
+.font-netflix{
+  font-size: "netflix";
+}
