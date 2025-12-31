@@ -1,28 +1,37 @@
-import React from 'react'
+import {useState} from 'react'
 import NetflixLogo from '../assets/NetflixLogo'
 import LoginInput from '../components/LoginInput'
 import { Link } from 'react-router-dom'
 
 const Login = () => {
+
+    const [email, setemail] = useState("")  
+    const [password, setpassword] = useState("")
+
+    console.log(email,password)
+
+    const handlegooglelogin = async () => { 
+      window.location.href="http://localhost:5000/auth/google"
+     }
     return (
         <div className=' h-[100svh] font-netflix text-3xl flex justify-center items-center text-[#737373] ' >
 
-            <div className='w-[40%] flex flex-col justify-center gap-5 ' >
+            <div className='w-[90%] lg:w-[40%] flex flex-col justify-center gap-5 ' >
 
                 <NetflixLogo size="160" />
                 <div className='w-full flex flex-col justify-center gap-2 ' >
-                    <LoginInput type="text" placeholder="Enter Email" error="" />
-                    <LoginInput type="password" placeholder="Enter Password" error="" />
+                    <LoginInput value={email} setvalue={setemail} type="text" placeholder="Enter Email" error="" />
+                    <LoginInput value={password} setvalue={setpassword} type="password" placeholder="Enter Password" error="" />
 
                     <button className='bg-[#d22f26] text-[#ffffff] font-semibold text-[20px] py-3 w-full rounded-sm ' >Start</button>
 
-                    <div className='text-[18px] flex items-center justify-center pt-1 ' >
+                    <div className='text-[18px] flex items-center justify-center pt-1 gap-1 ' >
                         <p>New to Netflix?</p>
                         <button className='text-white font-semibold cursor-default '  >SignUp Now</button>
                     </div>
 
                 </div>
-                <div className='w-full border-2 border-[#ffffff] rounded-sm py-1.5 text-[20px] flex items-center justify-center gap-2 text-white ' >
+                <button onClick={handlegooglelogin} className='w-full border-2 border-[#ffffff] rounded-sm py-1.5 text-[20px] flex items-center justify-center gap-2 text-white ' >
                        <svg
       xmlns="http://www.w3.org/2000/svg"
       width={35}
@@ -48,7 +57,7 @@ const Login = () => {
     </svg>
 
                     Continue with Google
-                </div>
+                </button>
 
             </div>
 

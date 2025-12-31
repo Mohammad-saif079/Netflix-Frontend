@@ -1,13 +1,31 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Vite + React</title>
-  </head>
-  <body class="w-screen h-[100svh] bg-[#010101] " >
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#010101">
+  <title>Vite + React</title>
+  <style>
+    ::-webkit-scrollbar {
+      width: 0;
+      height: 0;
+    }
+
+    html {
+      scrollbar-width: none;
+    }
+
+    body {
+      -ms-overflow-style: none;
+    }
+  </style>
+</head>
+
+<body class="w-screen h-[100svh] bg-[#010101] ">
+  <div id="root" class="h-[100svh]"></div>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+
 </html>

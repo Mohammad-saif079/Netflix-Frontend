@@ -10,6 +10,10 @@ const LoginInput = (props) => {
         pass?setpass(false):setpass(true)
      }
 
+     const handlechange = (e) => { 
+        props.setvalue(e.target.value)
+      }
+
     return (
         <div className="w-full">
             {isPassword ? (
@@ -49,6 +53,8 @@ const LoginInput = (props) => {
                         </button>
 
                         <input
+                        onChange={(e)=>{handlechange(e)}}
+                            value={props.value}
                             type={pass?"text":"password"}
                             placeholder={props.placeholder}
                             className={`
@@ -70,6 +76,8 @@ const LoginInput = (props) => {
             ) : (
                 <div className="w-full">
                     <input
+                    onChange={(e)=>{handlechange(e)}}
+                        value={props.value}
                         type="text"
                         placeholder={props.placeholder}
                         className={`

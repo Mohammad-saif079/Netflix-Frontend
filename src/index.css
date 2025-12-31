@@ -2,8 +2,22 @@
   font-family: "netflix";
   src: url("/public/NetflixSans-Regular.woff2");
 }
+
 @import "tailwindcss";
 
-.font-netflix{
+.font-netflix {
   font-size: "netflix";
+}
+
+.fade-mask {
+  -webkit-mask-image: linear-gradient(to bottom,
+      transparent,
+      #010110 20%,
+      #010101 80%,
+      transparent);
+  mask-image: linear-gradient(to bottom,
+      transparent,
+      #010101 20%,
+      #010101 80%,
+      transparent);
 }
